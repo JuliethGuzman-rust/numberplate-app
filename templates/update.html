@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Edit plate</h2>
+
+  <!-- U = Update form -->
+  <!-- Reference: DigitalOcean – Using SQLite in Flask (edit/update forms)
+       https://www.digitalocean.com/community/tutorials/how-to-use-an-sqlite-database-in-a-flask-application -->
+  <form action="{{ url_for('update_submit', plate_id=plate[0]) }}" method="post" class="mt-3">
+    <div class="mb-3">
+      <label for="plate" class="form-label">Number plate</label>
+
+      <!-- Pre-filling form with existing value -->
+      <!-- Reference: GeeksforGeeks – Flask + SQLite tutorial (form with pre-filled values)
+           https://www.geeksforgeeks.org/python/how-to-build-a-web-app-using-flask-and-sqlite-in-python/ -->
+      <input type="text" class="form-control" id="plate" name="plate" value="{{ plate[1] }}" required>
+    </div>
+
+    <!-- Save changes button -->
+    <!-- Reference: AskPython – Flask CRUD Application (update example)
+         https://www.askpython.com/python-modules/flask/flask-crud-application -->
+    <button type="submit" class="btn btn-success">Save changes</button>
+
+    <!-- Cancel button returns to homepage -->
+    <!-- Reference: CS50x Hello, Flask Practice (basic navigation with url_for)
+         https://cs50.harvard.edu/x/2024/practice/helloflask/ -->
+    <a href="{{ url_for('main') }}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

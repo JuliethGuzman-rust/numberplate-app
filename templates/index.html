@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="text-center mb-4">Number plate validator</h1>
+
+    <!-- Form for entering number plate -->
+    <form method="POST" action="/">
+        <div class="form-group">
+            <label for="plate">Enter your number plate:</label>
+            <input type="text" class="form-control" id="plate" name="plate" placeholder="Enter plate">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    <div class="mt-5">
+        <h2>Previously entered number plates:</h2>
+        <ul <ul class="list-group"> <!-- update code -->
+            {% for plate in plates %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <!-- R = Read (show plate from database row) -->
+                    {{ plate[1] }}
+
+                    <div class="btn-group">
+                        <!-- U = Update -->
+                        <!-- Reference: DigitalOcean – Using SQLite in Flask (edit/update forms)
+                             https://www.digitalocean.com/community/tutorials/how-to-use-an-sqlite-database-in-a-flask-application -->
+                        <a class="btn btn-sm btn-primary" href="{{ url_for('update_form', plate_id=plate[0]) }}">Edit</a>
+
+                        <!-- D = Delete -->
+                        <!-- Reference: AskPython – Flask CRUD Application (delete example)
+                             https://www.askpython.com/python-modules/flask/flask-crud-application -->
+                        <form action="{{ url_for('delete_plate', plate_id=plate[0]) }}" method="post" style="display:inline;">
+                            <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Delete this plate?')">Delete</button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
